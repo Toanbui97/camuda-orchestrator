@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:camunda;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+
+camunda:
+  bpm:
+    admin-user:
+      id: demo
+      password: demo
+    filter:
+      create: All
+    metrics:
+      enabled: false
+    default-serialization-format: application/json
+    generic-properties:
+      properties:
+        historyTimeToLive: P5D
+
+logging:
+  level:
+    org.camunda: INFO
+    com.example.camunda: DEBUG
